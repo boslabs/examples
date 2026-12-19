@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bos-labs": {
+      "url": "https://mcp.apify.com?tools=bos_labs/document-to-markdown-rag,bos_labs/audio-video-transcriber",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    }
+  }
+}
