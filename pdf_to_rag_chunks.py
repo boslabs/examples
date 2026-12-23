@@ -1,6 +1,6 @@
 """Convert PDFs (including scanned ones) into RAG-ready Markdown chunks.
 
-pip install apify-client
+pip install "apify-client>=3"
 export APIFY_TOKEN=...   # https://console.apify.com/settings/integrations
 """
 import os
@@ -22,7 +22,7 @@ run = client.actor("bos_labs/document-to-markdown-rag").call(
     }
 )
 
-for doc in client.dataset(run["defaultDatasetId"]).iterate_items():
+for doc in client.dataset(run.default_dataset_id).iterate_items():
     if doc["status"] != "ok":
         print("failed:", doc["url"], doc.get("error"))
         continue

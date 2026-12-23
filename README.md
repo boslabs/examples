@@ -16,7 +16,7 @@ Copy-paste examples for the Bos Labs tools on Apify. Each tool is a hosted API: 
 ## Quick start
 
 1. Get your API token from [Apify Console > Settings > Integrations](https://console.apify.com/settings/integrations).
-2. `pip install apify-client` or `npm install apify-client`.
+2. `pip install "apify-client>=3"` or `npm install apify-client`.
 3. Run one of the examples below.
 
 ## Examples

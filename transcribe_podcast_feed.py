@@ -3,7 +3,7 @@
 The transcriber takes direct media links, so this script reads the feed
 and passes each episode's MP3 enclosure URL.
 
-pip install apify-client
+pip install "apify-client>=3"
 export APIFY_TOKEN=...
 """
 import os
@@ -34,7 +34,7 @@ run = client.actor("bos_labs/audio-video-transcriber").call(
     run_input={"urls": episodes, "model": "base", "language": "auto", "includeSrt": True}
 )
 
-for ep in client.dataset(run["defaultDatasetId"]).iterate_items():
+for ep in client.dataset(run.default_dataset_id).iterate_items():
     if ep["status"] == "ok":
         print(ep["url"], ep["billedMinutes"], "min")
         print(ep["text"][:300], "...")
